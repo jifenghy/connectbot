@@ -4,8 +4,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [1.10.9][1.10.9]
 
+### Added
+- Support two-finger vertical swipes as remote mouse wheel input for tmux and other terminal applications that enable mouse tracking
+
 ### Fixed
 - Match stored SSH key types and Java provider algorithm names case-insensitively, while preserving case-sensitive SSH wire algorithm matching
+
+### Dependencies
+- Bump termlib to 0.1.1 for terminal mouse tracking, libvterm wheel input, and touch gesture arbitration
 
 ### Translations
 - Update translations
