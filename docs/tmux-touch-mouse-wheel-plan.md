@@ -2,13 +2,21 @@
 
 ## 1. 方案状态
 
-- 状态：待实施
+- 状态：核心实现与实体设备 tmux 验收完成，等待正式发布及最终人工回归
 - 目标仓库：ConnectBot 与 `org.connectbot:termlib`
-- 当前 ConnectBot 依赖：`termlib 0.1.0`
-- 当前 termlib 主分支版本：`0.1.1-SNAPSHOT`
+- 当前 ConnectBot 功能分支依赖：`termlib 0.1.1`
+- 当前 termlib 功能分支版本：`0.1.1-SNAPSHOT`
 - 预期发布版本：`0.1.1`；若该版本在实施前已被占用，则使用下一个正式版本
 - 目标场景：在 Android 终端中使用双指上下滑动，向启用了鼠标模式的 tmux 发送鼠标滚轮事件
-- 本文范围：实现设计、任务拆分、验证和发布流程；不包含代码修改
+- 本文范围：实现设计、任务拆分、验证和发布流程；实施结果见 `tmux-touch-mouse-wheel-validation.md`
+
+### 1.1 当前实施进度
+
+- termlib 的属性修正、鼠标 JNI/API、手势分类、Compose 接入、测试和文档已在 `test/mouse` 分支完成。
+- ConnectBot 已在 `test/mouse` 分支升级到 `termlib 0.1.1`，完整自动验证通过。
+- OPD2506、Android 16 实体设备上的真实 SSH/tmux 双 pane 核心验收通过。
+- `org.connectbot:termlib:0.1.1` 尚未发布到 Maven Central；当前 ConnectBot 构建使用临时 Maven Local 构件完成验证。
+- 纯 Shell 单指回滚和多会话横向切换仍需使用真实手指完成最终人工回归。
 
 ## 2. 目标与验收结果
 
